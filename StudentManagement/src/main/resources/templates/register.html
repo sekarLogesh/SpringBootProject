@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Registration</title>
+   
+</head>
+<body>
+<h2>Register Student</h2>
+
+<form th:action="@{/register}" th:object="${student}" method="post" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required />
+
+    <label>Department:</label>
+    <input type="text" th:field="*{department}" required />
+
+    <div class="row">
+        <div>
+            <label>Salary:</label>
+            <input type="number" th:field="*{salary}" required />
+        </div>
+        <div>
+            <label>Phone Number:</label>
+            <input type="number" th:field="*{phone_number}" required />
+        </div>
+    </div>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required />
+
+    <label>Date of Joining:</label>
+    <input type="date" th:field="*{date}" required />
+
+    <label>Photo (JPG/PNG):</label>
+    <input type="file" name="photoFile" accept="image/*" />
+
+    <label>Resume (pdf, doc, docx):</label>
+    <input type="file" name="resumeFile" accept=".pdf,.doc,.docx" />
+
+    <div style="text-align:center; margin-top:12px;">
+        <input type="submit" value="Submit" />
+    </div>
+</form>
+
+<div style="text-align:center;">
+    <a th:href="@{/students}">View Students</a>
+</div>
+</body>
+</html>
